@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرسده | دستیار هوشمند</title>
+<style>
+body {
+  margin:0;
+  background:#101827;
+  color:white;
+  font-family:Tahoma,sans-serif;
+  text-align:center;
+}
+header {
+  padding:35px 15px;
+  background:#1d293b;
+}
+h1 {color:#e8bd91;font-size:35px}
+main {padding:25px}
+#chat {
+  background:#1d293b;
+  border-radius:15px;
+  padding:20px;
+  min-height:180px;
+  margin-bottom:20px;
+  text-align:right;
+  line-height:2;
+}
+textarea {
+  width:90%;
+  height:85px;
+  border-radius:12px;
+  padding:12px;
+  font-size:17px;
+  direction:rtl;
+}
+button {
+  background:#bd9674;
+  color:#101827;
+  border:0;
+  padding:14px 22px;
+  margin:8px;
+  border-radius:12px;
+  font-size:17px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>مرسده</h1>
+<p>دستیار هوشمند شخصی شما</p>
+</header>
+<main>
+<div id="chat">
+سلام. من مرسده هستم.
+<br>
+آماده‌ام به شما کمک کنم.
+</div>
+<textarea id="msg" placeholder="با مرسده صحبت کنید..."></textarea>
+<br>
+<button onclick="send()">ارسال پیام</button>
+<button onclick="listen()">🎙 صحبت کردن</button>
+</main>
+<script>
+function send(){
+let m=document.getElementById('msg');
+if(!m.value.trim())return;
+document.getElementById('chat').innerHTML +=
+'<p><b>شما:</b> '+m.value.replace(/</g,'&lt;')+'</p>'+
+'<p><b>مرسده:</b> پیام شما دریافت شد. اتصال هوش مصنوعی در مرحله بعد راه‌اندازی می‌شود.</p>';
+m.value='';
+}
+function listen(){
+let S=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!S){alert('از دیکته صوتی کیبورد آیفون استفاده کنید.');return;}
+let r=new S();
+r.lang='fa-IR';
+r.onresult=e=>document.getElementById('msg').value=e.results[0][0].transcript;
+r.start();
+}
+</script>
+</body>
+</html>
